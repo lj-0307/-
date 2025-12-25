@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <!-- 适配微信手机端 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>圣诞快乐🎄</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: #1a1a2e;
+            height: 100vh;
+            overflow: hidden;
+            font-family: "微软雅黑", sans-serif;
+        }
+        /* 雪花动画 */
+        .snow {
+            position: absolute;
+            top: -10px;
+            color: #fff;
+            font-size: 16px;
+            opacity: 0.8;
+            animation: fall linear infinite;
+        }
+        /* 圣诞树容器 */
+        .tree {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            display: none;
+            text-align: center;
+        }
+        .tree-icon {
+            font-size: 80px;
+            color: #2ecc71;
+        }
+        .wish-text {
+            color: #fff;
+            font-size: 20px;
+            margin-top: 20px;
+            letter-spacing: 2px;
+        }
+        /* 点击提示 */
+        .tip {
+            position: absolute;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: #fff;
+            font-size: 16px;
+            opacity: 0.7;
+        }
+        /* 雪花下落动画 */
+        @keyframes fall {
+            to {
+                transform: translateY(105vh);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tip">点击屏幕查看圣诞惊喜✨</div>
+    <div class="tree">
+        <div class="tree-icon">🎄</div>
+        <div class="wish-text">平安喜乐 · 圣诞快乐🎅</div>
+    </div>
+
+    <script>
+        // 生成随机雪花
+        function createSnow() {
+            const snow = document.createElement('div');
+            snow.className = 'snow';
+            snow.innerText = '❄️';
+            // 随机位置、大小、动画时长
+            const left = Math.random() * 100 + 'vw';
+            const size = Math.random() * 10 + 10 + 'px';
+            const duration = Math.random() * 5 + 5 + 's';
+            const delay = Math.random() * 5 + 's';
+
+            snow.style.left = left;
+            snow.style.fontSize = size;
+            snow.style.animationDuration = duration;
+            snow.style.animationDelay = delay;
+
+            document.body.appendChild(snow);
+
+            // 雪花落地后移除
+            setTimeout(() => {
+                snow.remove();
+            }, parseFloat(duration) * 1000 + parseFloat(delay) * 1000);
+        }
+
+        // 持续生成雪花
+        setInterval(createSnow, 300);
+
+        // 点击屏幕显示圣诞树
+        document.addEventListener('click', () => {
+            const tree = document.querySelector('.tree');
+            tree.style.display = 'block';
+            // 圣诞树渐入动画
+            tree.style.opacity = 0;
+            let opacity = 0;
+            const fadeIn = setInterval(() => {
+                opacity += 0.1;
+                tree.style.opacity = opacity;
+                if (opacity >= 1) clearInterval(fadeIn);
+            }, 50);
+            // 隐藏提示文字
+            document.querySelector('.tip').style.display = 'none';
+        });
+    </script>
+</body>
+</html>
